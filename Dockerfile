@@ -1,18 +1,22 @@
+
 # Stage 1: Install production dependencies
 FROM node:22-alpine AS builder
 
 WORKDIR /usr/src/app
 
 COPY package*.json ./
-RUN npm ci --omit=dev
 
-# Stage 2: Minimal runtime image with non-root user
+RUN npm ci --omit=dev && npm cache clean --force
+
+# Stage 2: Minimal runtime image
 FROM node:22-alpine AS runner
 
 WORKDIR /usr/src/app
 
-COPY --from=builder /usr/src/app/node_modules ./node_modules
-COPY index.js package.json ./
+ENV NODE_ENV=production
+
+COPY --from=builder --chown=node:node /usr/src/app/node_modules ./node_modules
+COPY --chown=node:node index.js package.json ./
 
 USER node
 
