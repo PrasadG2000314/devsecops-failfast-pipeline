@@ -1,12 +1,12 @@
 {
   "name": "devsecops-demo-api",
   "version": "1.0.0",
-  "description": "Sample API for DevSecOps Fail-Fast Pipeline",
+  "description": "Sample Node.js Express API for Fail-Fast DevSecOps Pipeline",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
   },
   "dependencies": {
-    "express": "^4.18.2"
+    "express": "^4.21.2"
   }
 }
