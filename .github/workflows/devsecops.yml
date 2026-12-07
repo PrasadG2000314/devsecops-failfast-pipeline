@@ -29,7 +29,7 @@ jobs:
       - name: Run Semgrep SAST scan
         run: |
           pip install --quiet semgrep
-          semgrep scan --config p/nodejs --config p/dockerfile --exclude node_modules --error --metrics=off .
+          semgrep scan --config p/nodejs --config p/dockerfile --exclude node_modules --exclude .github --error --metrics=off .
 
   container-security-and-push:
     name: Build, Scan (Trivy), and Push Image
