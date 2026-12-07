@@ -15,6 +15,9 @@ WORKDIR /usr/src/app
 
 ENV NODE_ENV=production
 
+# npm is only needed in the builder stage.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+
 COPY --from=builder --chown=node:node /usr/src/app/node_modules ./node_modules
 COPY --chown=node:node index.js package.json ./
 
